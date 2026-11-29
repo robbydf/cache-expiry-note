@@ -78,7 +78,7 @@ export const register: Register = on => {
   })
 
   on('turn.start', ($, e, next) => {
-    cancel()
+    if (!e.agentId) cancel()
 
     return next(e)
   })
