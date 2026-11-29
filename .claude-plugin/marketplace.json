@@ -1,7 +1,0 @@
-{
-  "name": "cache-expiry-note",
-  "owner": { "name": "robbydf" },
-  "plugins": [
-    { "name": "cache-expiry-note", "source": "./", "description": "Warns you shortly before the Claude Code prompt cache expires" }
-  ]
-}
