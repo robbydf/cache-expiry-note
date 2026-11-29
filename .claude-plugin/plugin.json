@@ -1,0 +1,6 @@
+{
+  "name": "cache-expiry-note",
+  "version": "0.1.0",
+  "description": "Warns you shortly before the Claude Code prompt cache expires",
+  "author": { "name": "robbydf" }
+}

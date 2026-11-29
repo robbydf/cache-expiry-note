@@ -1,0 +1,11 @@
+{
+  "modules": ["./register.ts"],
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/scripts/cache-expiry-reminder.ps1\" -Mode Arm", "timeout": 30 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/scripts/cache-expiry-reminder.ps1\" -Mode Cancel", "timeout": 30 } ] }
+    ]
+  }
+}
