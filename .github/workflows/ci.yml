@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Pinned so a CI result does not change under an unchanged commit.
+      # Bump it when the plugin should support a newer Claude Code.
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.332
+      - name: Validate the plugin manifest
+        run: claude plugin validate .
+      - name: Run the tests
+        run: claude plugin test .

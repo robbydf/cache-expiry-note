@@ -50,8 +50,11 @@ Claude Code's own notification has not been seen working from this mod yet. When
 ## Development
 
 ```
+claude plugin validate .
 claude plugin test .
 ```
+
+CI runs both on every pull request, see `.github/workflows/ci.yml`.
 
 ## License
 
