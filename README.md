@@ -12,7 +12,7 @@ The mod reads which cache lifetime each request of the main conversation wrote, 
 The warning states when the cache expires, to the second, on the clock of the computer Claude Code runs on, with its UTC offset. The time is counted from when the request was sent, so it can be a few seconds early:
 
 ```
-Run /compact focus on [what to keep] before 14:35:20 (UTC+08:00), when the prompt cache expires.
+Run /compact focus on [what to keep] before 14:35:20 (UTC+08:00), when the prompt cache expires. After that, the next turn re-caches the whole context at a higher price.
 ```
 
 A 5-minute cache cannot be warned about 10 minutes ahead. With one, every pause of about 4 minutes brings a toast and a notification, but only the first leaves a note in the session until `/clear`, `/resume` or a compaction.
@@ -50,8 +50,11 @@ Claude Code's own notification has not been seen working from this mod yet. When
 ## Development
 
 ```
+claude plugin validate .
 claude plugin test .
 ```
+
+CI runs both on every pull request, see `.github/workflows/ci.yml`.
 
 ## License
 

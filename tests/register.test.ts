@@ -9,7 +9,7 @@ const APP_ID = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\
 const MINUTE = 60 * 1000
 const NOT_SENT: UiNotifyResult = { isSent: false, reason: 'no-channel' }
 const HISTORY = [{ role: 'user' as const, text: 'hi', toolUses: [] }]
-const BODY = /^Run \/compact focus on \[what to keep\] before \d\d:\d\d:\d\d \(UTC[+-]\d\d:\d\d\), when the prompt cache expires\.$/
+const BODY = /^Run \/compact focus on \[what to keep\] before \d\d:\d\d:\d\d \(UTC[+-]\d\d:\d\d\), when the prompt cache expires\. After that, the next turn re-caches the whole context at a higher price\.$/
 const TYPED = { command: 'cache-note-test', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } } as const
 
 // What a request reports, picked by the model name the test sends.
