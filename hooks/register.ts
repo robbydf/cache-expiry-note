@@ -85,7 +85,7 @@ async function notify($: EngineInterface, body: string): Promise<Sent> {
 // A "system" row is a notice: shown in the session, never sent to the model.
 async function post($: EngineInterface, expiresAt: number, folder: string, isNoted = true): Promise<Sent> {
   // The instruction comes first: a pop-up may show only the start of the text.
-  const text = `Run /compact focus on [what to keep] before ${localTime(expiresAt)}, when the prompt cache expires.`
+  const text = `Run /compact focus on [what to keep] before ${localTime(expiresAt)}, when the prompt cache expires. Continuing after that re-caches the whole context at the higher cache-write price, so compact first to make it smaller.`
   $.ui.toast(text, { timeoutMs: 30000 })
   // Started first and awaited last: neither the notification nor the note waits for the other.
   const sending = notify($, folder ? `${folder}: ${text}` : text)
